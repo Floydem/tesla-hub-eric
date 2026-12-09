@@ -1,0 +1,39 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --panel: #191a1d;
+  --line: #333438;
+  --text: #f4f4f5;
+  --muted: #b0b0b5;
+  --red: #d52942;
+  --blue: #dadade;
+}
+html,
+body {
+  background: #0b0c0e;
+}
+.panel,
+.card,
+.hero,
+.mode,
+.promptBox {
+  background: linear-gradient(130deg, #232427, #161719);
+  border-color: #35363a;
+  border-radius: 16px;
+}
+.btn,
+.pill {
+  border-radius: 11px;
+}
+.btn:focus-visible,
+.mode:focus-visible {
+  outline: 2px solid #ff4058;
+  outline-offset: 3px;
+}
+.btn.primary {
+  background: #ca243c;
+}
+.carBadge,
+.mode:before {
+  background: #333437;
+}
