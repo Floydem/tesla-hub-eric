@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Console NES · TesEra</title>
+    <link rel="stylesheet" href="../tesera.css" />
+    <link rel="stylesheet" href="retro.css" />
+  </head>
+  <body>
+    <main class="console">
+      <header class="page-head">
+        <a class="back" href="../#arcade">‹ Arcade</a>
+        <h1>Console NES</h1>
+      </header>
+      <section class="panel console-body">
+        <div class="display">
+          <canvas
+            width="256"
+            height="240"
+            aria-label="Écran du jeu NES"
+          ></canvas>
+        </div>
+        <div>
+          <h2>Concentration Room</h2>
+          <p>Retrouve les paires dans ce jeu de mémoire de Damian Yerrick.</p>
+          <button id="demo" class="action primary">Jouer au jeu inclus</button
+          ><label class="action"
+            >Importer un jeu .nes<input
+              id="rom"
+              type="file"
+              accept=".nes,application/octet-stream" /></label
+          ><button class="action" id="pause" disabled>Pause</button>
+          <p id="status" role="status">Choisis un jeu pour démarrer.</p>
+          <div class="pad"></div>
+          <p>Clavier · flèches, X (A), Z (B), Entrée (Start), Maj (Select).</p>
+          <a href="croom-manual.html">Notice du jeu</a>
+        </div>
+      </section>
+    </main>
+    <script src="jsnes.min.js"></script>
+    <script src="player.js"></script>
+  </body>
+</html>

@@ -885,3 +885,59 @@ select {
   border-color: #88404b;
   background: #322226;
 }
+.vehicle img {
+  mix-blend-mode: normal;
+  object-fit: contain;
+  mask-image: none;
+}
+.side-panels {
+  align-content: start;
+}
+.night-map {
+  height: clamp(150px, 23vh, 250px);
+  position: relative;
+  isolation: isolate;
+  background: #191a1d;
+}
+.map-tiles {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  opacity: 0.84;
+}
+.map-tiles img {
+  position: absolute;
+  width: 256px;
+  height: 256px;
+}
+.map-status,
+.map-credit {
+  position: absolute;
+  background: #151619dc;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #ddd;
+  font-size: 12px;
+}
+.map-status {
+  left: 8px;
+  top: 8px;
+}
+.map-credit {
+  bottom: 3px;
+  right: 4px;
+  font-size: 10px;
+}
+.located:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff425d;
+  border: 2px solid white;
+  box-shadow: 0 0 0 6px #ff425d33;
+}

@@ -1,0 +1,61 @@
+.console {
+  max-width: 1080px;
+  margin: auto;
+  padding: 16px;
+}
+.console-body {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 22px;
+  padding: 18px;
+}
+.display {
+  display: grid;
+  align-items: center;
+  background: #080809;
+  border-radius: 12px;
+}
+canvas {
+  width: 100%;
+  image-rendering: pixelated;
+}
+.console p {
+  margin: 12px 0;
+}
+.console .action {
+  margin: 3px;
+}
+.console label {
+  position: relative;
+  cursor: pointer;
+}
+.console input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.pad button {
+  touch-action: none;
+  user-select: none;
+}
+.pad button:active {
+  background: #a9283e;
+}
+.console a {
+  text-decoration: underline;
+}
+@media (max-width: 720px) {
+  .console-body {
+    grid-template-columns: 1fr;
+  }
+  .display canvas {
+    max-height: 42vh;
+    object-fit: contain;
+  }
+}

@@ -248,7 +248,7 @@ function home() {
     ? '<button data-go="agenda"'
     : '<a href="https://www.tesla.com/findus" target="_blank" rel="noopener noreferrer"';
   return `<h1 class="sr">Accueil TesEra</h1><div class="summary">
-    <button class="panel vehicle" data-go="cockpit"><img src="${artPath("model-y")}" alt=""><div><small>MON VÉHICULE</small><h2>Model Y</h2><p>Long Range AWD</p><div class="vehicle-speed"><b data-speed>—</b> km/h</div><small>Vitesse GPS</small></div></button>
+    <button class="panel vehicle" data-go="cockpit"><img src="${artPath("juniper-quicksilver")}" alt=""><div><small>MON VÉHICULE</small><h2>Model Y</h2><p>Premium AWD · Quicksilver</p><div class="vehicle-speed"><b data-speed>—</b> km/h</div><small>Vitesse GPS</small></div></button>
     <button class="panel weather-card" data-go="weather"><span class="panel-title">Météo locale ${ico("chev")}</span><div class="weather-row"><span class="weather-symbol" data-wglyph>${ico("cloud")}</span><div><b class="reading" data-temp>—°</b><p data-weather>Activer la localisation</p><small data-wrange>Prévisions du jour</small></div></div></button>
     ${tripTag} class="panel trip"><span class="panel-title">${next ? "Prochain rendez-vous" : "Prochain trajet"} ${ico("chev")}</span><div class="trip-body">${ico(next ? "calendar" : "nav")}<div><h2>${nextTitle}</h2><p>${nextInfo}</p></div></div><img src="${artPath("charger")}" alt=""></${next ? "button" : "a"}>
   </div><div class="quick panel"><strong>Accès rapides</strong>${link("Navigation", "nav", "https://www.google.com/maps")}${link("Recharge", "bolt", "https://www.tesla.com/findus")}${btn("Écran arrière", "screen", "rear")}${btn("Agenda", "calendar", "agenda")}${btn("Mes apps", "grid", "custom")}</div>
@@ -272,7 +272,7 @@ function gauge() {
 function cockpit() {
   return (
     head("Cockpit", "Conduite") +
-    `<div class="cockpit"><article class="panel instruments">${gauge()}<small data-gps></small><button class="action primary gps-toggle" data-toggle-gps></button></article><div class="side-panels"><button class="panel weather-card" data-go="weather"><span class="panel-title">Météo locale ${ico("chev")}</span><div class="weather-row"><span class="weather-symbol" data-wglyph></span><div><b class="reading" data-temp>—°</b><p data-weather>Activer la localisation</p><small data-wrange></small></div></div></button>${link("Telegram", "send", "https://web.telegram.org/")}</div></div>`
+    `<div class="cockpit"><article class="panel instruments">${gauge()}<small data-gps></small><button class="action primary gps-toggle" data-toggle-gps></button></article><div class="side-panels"><section class="night-map panel" aria-label="Carte de nuit"><div class="map-tiles"></div><span class="map-status"></span><span class="map-credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://carto.com/attributions">© CARTO</a></span></section><button class="panel weather-card" data-go="weather"><span class="panel-title">Météo locale ${ico("chev")}</span><div class="weather-row"><span class="weather-symbol" data-wglyph></span><div><b class="reading" data-temp>—°</b><p data-weather>Activer la localisation</p><small data-wrange></small></div></div></button>${link("Telegram", "send", "https://web.telegram.org/")}</div></div>`
   );
 }
 function weatherPage() {
@@ -425,6 +425,15 @@ function customPage() {
       : '<div class="notice panel">Aucun raccourci personnalisé.</div>')
   );
 }
+const cyberDash = catalog.tools.find(([name]) => name === "CyberDash");
+catalog.cinema.push(
+  cyberDash,
+  catalog.tools.find(([name]) => name === "Tescast"),
+);
+catalog.arcade.unshift(
+  ["Console NES", "./retro/", "Jeu inclus · Importer une ROM"],
+  cyberDash,
+);
 catalog.arcade.push(
   ["Akinator", "https://www.akinator.com/", "Devinettes"],
   ["skribbl.io", "https://skribbl.io/", "Dessiner et deviner"],
@@ -520,7 +529,56 @@ let forecast = null,
   weatherStatus = "Activer la localisation";
 let weatherRequest = 0,
   fixSession = 0;
+function drawNightMap() {
+  const box = document.querySelector(".night-map");
+  if (!box) return;
+  const layer = box.querySelector(".map-tiles");
+  const zoom = gps ? 15 : 5,
+    count = 2 ** zoom;
+  const lat =
+    (Math.max(-85, Math.min(85, gps?.latitude ?? 46.6)) * Math.PI) / 180;
+  const x = (((gps?.longitude ?? 2.4) + 180) / 360) * count;
+  const y = ((1 - Math.asinh(Math.tan(lat)) / Math.PI) / 2) * count;
+  const col = Math.floor(x),
+    row = Math.floor(y);
+  const radius = Math.ceil(box.clientWidth / 512) + 1;
+  const key = [zoom, col, row, radius].join("/");
+  if (layer.dataset.key !== key) {
+    layer.dataset.key = key;
+    layer.replaceChildren();
+    for (let i = -radius; i <= radius; i++)
+      for (let j = -1; j <= 1; j++) {
+        if (row + j < 0 || row + j >= count) continue;
+        const tile = new Image();
+        tile.alt = "";
+        tile.style.left = i * 256 + "px";
+        tile.style.top = j * 256 + "px";
+        tile.onerror = () => {
+          if (tile.isConnected)
+            box.querySelector(".map-status").textContent =
+              "Fond de carte indisponible";
+        };
+        tile.src =
+          "https://basemaps.cartocdn.com/dark_all/" +
+          zoom +
+          "/" +
+          ((col + i + count) % count) +
+          "/" +
+          (row + j) +
+          ".png";
+        layer.append(tile);
+      }
+    box.querySelector(".map-status").textContent = gps
+      ? "Position GPS"
+      : "Aperçu · activer le GPS";
+  }
+  layer.style.transform =
+    "translate(" + -(x - col) * 256 + "px," + -(y - row) * 256 + "px)";
+  box.classList.toggle("located", Boolean(gps));
+}
+window.addEventListener("resize", drawNightMap);
 function updateData() {
+  drawNightMap();
   const set = (selector, text) =>
     document
       .querySelectorAll(selector)
