@@ -1,19 +1,19 @@
 {
-  "name": "AERION",
-  "short_name": "AERION",
-  "description": "Cockpit, météo, agenda et raccourcis personnels",
+  "name": "TesEra",
+  "short_name": "TesEra",
+  "description": "Cockpit et divertissement personnel",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#080f20",
-  "theme_color": "#0b1730",
+  "background_color": "#090a0c",
+  "theme_color": "#090a0c",
   "icons": [
     {
-      "src": "assets/aerion-icon.png?v=7.0",
-      "sizes": "180x180",
-      "type": "image/png",
+      "src": "assets/tesera-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
